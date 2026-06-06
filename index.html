@@ -1,0 +1,1405 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TrustDay Shoescare | Premium Sneaker Care</title>
+  <meta name="description" content="TrustDay Shoescare, premium shoe cleaning, unyellowing, repaint, and protection service.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #131313;
+      --ink: #f5f5f3;
+      --muted: #c6c7c5;
+      --soft: #8c947a;
+      --line: #353535;
+      --panel: #1c1b1b;
+      --panel-2: #20201f;
+      --lime: #b1f722;
+      --lime-2: #99da00;
+      --black: #0e0e0e;
+      --glass: rgba(14, 14, 14, .86);
+      --radius: 24px;
+      --radius-sm: 16px;
+      --max: 1180px;
+      --pad: clamp(20px, 5vw, 64px);
+      --font-body: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-display: "Space Grotesk", "Plus Jakarta Sans", sans-serif;
+    }
+    body[data-theme="light"] {
+      --bg: #f5f5f0;
+      --ink: #171717;
+      --muted: #4c4f48;
+      --soft: #707568;
+      --line: #d8dccf;
+      --panel: #ffffff;
+      --panel-2: #eef2e5;
+      --black: #ffffff;
+      --glass: rgba(245, 245, 240, .9);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      overflow-x: hidden;
+      text-rendering: geometricPrecision;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button, .button {
+      border: 1px solid transparent;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0 28px;
+      font: 900 13px/1 var(--font-body);
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 0 0 rgba(177, 247, 34, 0);
+      transition: background .2s ease, color .2s ease, border-color .2s ease, transform .2s ease, box-shadow .2s ease;
+    }
+    button:hover, .button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 34px rgba(177, 247, 34, .16);
+    }
+    .primary {
+      background: var(--lime);
+      color: #111a00;
+      border-color: var(--lime);
+    }
+    .primary:hover { background: #d8ff76; border-color: #d8ff76; }
+    .secondary {
+      border-color: color-mix(in srgb, var(--ink) 22%, transparent);
+      background: color-mix(in srgb, var(--ink) 6%, transparent);
+      color: var(--ink);
+    }
+    .secondary:hover {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--black);
+    }
+    .label {
+      color: var(--lime);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .08em;
+      line-height: 16px;
+      text-transform: uppercase;
+    }
+    .container {
+      width: min(100%, var(--max));
+      margin-inline: auto;
+      padding-inline: var(--pad);
+    }
+    .section {
+      position: relative;
+      padding-block: clamp(82px, 12vw, 136px);
+      border-top: 1px solid var(--line);
+      overflow: hidden;
+    }
+    .section.compact { padding-block: clamp(72px, 9vw, 104px); }
+    h1, h2, h3 {
+      font-family: var(--font-display);
+      letter-spacing: 0;
+      margin: 0;
+      text-transform: lowercase;
+    }
+    h1 {
+      font-size: clamp(50px, 9.4vw, 112px);
+      line-height: .9;
+      max-width: 930px;
+      font-weight: 700;
+    }
+    h2 {
+      font-size: clamp(32px, 4.6vw, 62px);
+      line-height: 1.02;
+      font-weight: 700;
+    }
+    h3 {
+      font-size: clamp(22px, 2.5vw, 32px);
+      line-height: 1.05;
+      font-weight: 700;
+    }
+    p { margin: 0; color: var(--muted); font-size: 16px; line-height: 1.72; }
+
+    .nav {
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 72px;
+      padding: 12px var(--pad);
+      background: var(--glass);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(18px);
+    }
+    .brand-crop {
+      display: block;
+      overflow: hidden;
+    }
+    .brand-crop img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    .nav-logo {
+      width: clamp(138px, 16vw, 172px);
+      height: 38px;
+    }
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .top-actions .button,
+    .top-actions .menu-control {
+      min-height: 38px;
+      padding-inline: 16px;
+      font-size: 11px;
+      white-space: nowrap;
+    }
+    .menu-panel {
+      position: sticky;
+      top: 72px;
+      z-index: 18;
+      padding: 10px var(--pad);
+      border-bottom: 1px solid var(--line);
+      background: var(--glass);
+      backdrop-filter: blur(18px);
+    }
+    .menu-scroll {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: min(100%, 1180px);
+      margin-inline: auto;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .menu-scroll::-webkit-scrollbar { display: none; }
+    .menu-scroll a {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 40px;
+      padding: 0 15px;
+      border: 1px solid rgba(245,245,243,.16);
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--ink) 6%, transparent);
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      transition: background .2s ease, color .2s ease, border-color .2s ease;
+    }
+    .menu-scroll a:hover {
+      background: var(--lime);
+      border-color: var(--lime);
+      color: #131f00;
+    }
+    .menu-control {
+      flex: 0 0 auto;
+      min-height: 38px;
+      padding: 0 15px;
+      border: 1px solid color-mix(in srgb, var(--ink) 18%, transparent);
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--ink) 8%, transparent);
+      color: var(--ink);
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+
+    .hero {
+      position: relative;
+      min-height: 100svh;
+      display: grid;
+      align-items: end;
+      padding: 126px var(--pad) 34px;
+      border-bottom: 1px solid var(--line);
+      isolation: isolate;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 74px 0 0;
+      z-index: -2;
+      background:
+        linear-gradient(90deg, rgba(19,19,19,.08), rgba(19,19,19,.8) 68%, #131313),
+        linear-gradient(0deg, #131313 0%, rgba(19,19,19,.55) 30%, rgba(19,19,19,.1) 100%),
+        url("https://images.unsplash.com/photo-1607522370275-f14206abe5d3?auto=format&fit=crop&w=1800&q=80") center/cover;
+      filter: saturate(.85) contrast(1.08);
+    }
+    body[data-theme="light"] .hero::before {
+      background:
+        linear-gradient(90deg, rgba(245,245,240,.1), rgba(245,245,240,.78) 72%, #f5f5f0),
+        linear-gradient(0deg, #f5f5f0 0%, rgba(245,245,240,.44) 32%, rgba(245,245,240,.12) 100%),
+        url("https://images.unsplash.com/photo-1607522370275-f14206abe5d3?auto=format&fit=crop&w=1800&q=80") center/cover;
+      filter: saturate(.9) contrast(1.02);
+    }
+    body[data-theme="light"] .hero::after { color: rgba(153, 218, 0, .14); }
+    body[data-theme="light"] .studio-card { background: rgba(255,255,255,.86); }
+    .hero::after {
+      content: "trustday";
+      position: absolute;
+      right: -22px;
+      bottom: 12vh;
+      z-index: -1;
+      color: rgba(177, 247, 34, .08);
+      font: 700 clamp(80px, 17vw, 240px)/.82 var(--font-display);
+      letter-spacing: 0;
+      text-transform: lowercase;
+    }
+    .hero-inner {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 340px;
+      gap: clamp(32px, 7vw, 96px);
+      align-items: end;
+      width: min(100%, 1280px);
+      margin-inline: auto;
+    }
+    .hero-copy { display: grid; gap: 24px; }
+    .hero-copy p { max-width: 620px; font-size: clamp(17px, 1.65vw, 20px); line-height: 1.72; }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .studio-card {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(28, 27, 27, .86);
+      padding: 24px;
+      overflow: hidden;
+    }
+    .studio-card .brand-crop {
+      width: 100%;
+      height: 104px;
+      margin-bottom: 28px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+    }
+    .studio-card dl {
+      display: grid;
+      gap: 18px;
+      margin: 0;
+    }
+    .studio-card div {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+    }
+    .studio-card dt {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+    .studio-card dd {
+      margin: 0;
+      color: var(--ink);
+      font: 700 28px/1 var(--font-display);
+    }
+    .live {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+    }
+    .pulse {
+      width: 9px;
+      height: 9px;
+      border-radius: 99px;
+      background: var(--lime);
+      box-shadow: 0 0 0 0 rgba(177,247,34,.75);
+      animation: pulse 1.8s infinite;
+    }
+    @keyframes pulse {
+      70% { box-shadow: 0 0 0 12px rgba(177,247,34,0); }
+      100% { box-shadow: 0 0 0 0 rgba(177,247,34,0); }
+    }
+
+    .split-head {
+      display: grid;
+      grid-template-columns: 1fr minmax(260px, 420px);
+      gap: 40px;
+      align-items: start;
+      margin-bottom: 52px;
+    }
+    .split-head > p { padding-top: 8px; }
+    .comparison {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--panel);
+      overflow: hidden;
+    }
+    .compare-pane {
+      min-height: clamp(320px, 52vw, 640px);
+      position: relative;
+      overflow: hidden;
+    }
+    .compare-pane img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(.2);
+    }
+    .compare-pane:first-child img { filter: grayscale(.78) brightness(.72) contrast(1.1); }
+    .ba-slider {
+      position: relative;
+      min-height: clamp(360px, 58vw, 680px);
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--panel);
+      isolation: isolate;
+    }
+    .ba-slider img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .ba-slider .before-img { filter: grayscale(.75) brightness(.72) contrast(1.08); }
+    .ba-slider .after-wrap {
+      position: absolute;
+      inset: 0;
+      width: 50%;
+      overflow: hidden;
+      border-right: 2px solid var(--lime);
+    }
+    .ba-slider .after-wrap img {
+      max-width: none;
+      width: 100%;
+    }
+    .ba-slider input {
+      position: absolute;
+      inset: auto 24px 24px;
+      z-index: 3;
+      width: calc(100% - 48px);
+      accent-color: var(--lime);
+    }
+    .ba-slider .handle {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      z-index: 2;
+      width: 2px;
+      background: var(--lime);
+      pointer-events: none;
+    }
+    .ba-slider .handle::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 42px;
+      height: 42px;
+      transform: translate(-50%, -50%);
+      background: var(--lime);
+      border: 8px solid var(--black);
+      box-shadow: 0 0 0 1px var(--lime);
+    }
+    .tag {
+      position: absolute;
+      left: 18px;
+      bottom: 18px;
+      background: var(--black);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--ink);
+      padding: 10px 12px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .tag.hot { background: var(--lime); border-color: var(--lime); color: #131f00; }
+
+    .services {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+    .service {
+      min-height: 340px;
+      padding: 28px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .service span {
+      color: var(--lime);
+      font: 700 36px/1 var(--font-display);
+    }
+    .service p { margin-top: 14px; }
+    .service h3 { max-width: 12ch; }
+    .service:hover { background: var(--panel-2); }
+
+    .process {
+      background: var(--panel);
+      border-block: 1px solid var(--line);
+    }
+    .process-grid {
+      display: grid;
+      grid-template-columns: minmax(260px, 420px) 1fr;
+      gap: clamp(40px, 8vw, 112px);
+      align-items: start;
+    }
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .step {
+      background: color-mix(in srgb, var(--panel) 82%, var(--lime) 3%);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 30px;
+      min-height: 208px;
+    }
+    .step b {
+      color: var(--lime);
+      display: block;
+      font: 700 32px/1 var(--font-display);
+      margin-bottom: 28px;
+    }
+    .step strong {
+      display: block;
+      margin-bottom: 10px;
+      font-size: 12px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .pricing {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .price-card {
+      border: 1px solid var(--line);
+      background: var(--panel);
+      padding: clamp(28px, 4vw, 42px);
+      position: relative;
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .price-card.featured {
+      border: 2px solid var(--lime);
+      background: #24271d;
+    }
+    body[data-theme="light"] .price-card.featured { background: #eefbd1; }
+    .badge {
+      position: absolute;
+      right: 0;
+      top: 0;
+      padding: 8px 12px;
+      background: var(--lime);
+      color: #131f00;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      border-bottom-left-radius: 14px;
+    }
+    .price {
+      margin: 28px 0 30px;
+      color: var(--ink);
+      font: 700 clamp(42px, 5.4vw, 58px)/.95 var(--font-display);
+    }
+    .price small {
+      color: var(--muted);
+      font: 800 12px/1 var(--font-body);
+      letter-spacing: .08em;
+    }
+    ul { list-style: none; margin: 0 0 34px; padding: 0; display: grid; gap: 14px; }
+    li { color: var(--muted); font-size: 14px; line-height: 1.55; }
+    li::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 10px; background: var(--lime); }
+
+    .proof-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      padding: 18px var(--pad);
+      border-block: 1px solid var(--line);
+      background: var(--bg);
+    }
+    .proof {
+      min-height: 180px;
+      padding: 30px;
+      display: grid;
+      align-content: end;
+      border-right: 1px solid var(--line);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      background:
+        linear-gradient(180deg, rgba(19,19,19,.15), rgba(19,19,19,.92)),
+        var(--img) center/cover;
+    }
+    .proof:last-child { border-right: 0; }
+    .proof strong {
+      font-family: var(--font-display);
+      font-size: 24px;
+      line-height: 1.08;
+      text-transform: lowercase;
+    }
+    .proof small {
+      color: var(--lime);
+      margin-top: 12px;
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .content-feed {
+      display: grid;
+      grid-template-columns: .82fr 1.18fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+    .content-feature,
+    .content-card {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--panel);
+    }
+    .content-feature {
+      min-height: 480px;
+    }
+    .content-card {
+      aspect-ratio: 4 / 3;
+    }
+    .content-feature img,
+    .content-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .45s ease, filter .45s ease;
+    }
+    .content-feature:hover img,
+    .content-card:hover img {
+      transform: scale(1.035);
+      filter: saturate(1.08);
+    }
+    .content-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+    .content-caption {
+      position: absolute;
+      left: 18px;
+      right: 18px;
+      bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 12px 14px;
+      border: 1px solid rgba(245,245,243,.2);
+      border-radius: 999px;
+      background: rgba(14, 14, 14, .72);
+      backdrop-filter: blur(14px);
+    }
+    .content-caption span {
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .content-caption small {
+      color: var(--lime);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .reviews {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .review-card {
+      min-height: 250px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 28px;
+      border: 1px solid var(--line);
+      background: var(--panel);
+      border-radius: var(--radius);
+    }
+    .stars {
+      color: var(--lime);
+      font-size: 13px;
+      letter-spacing: .16em;
+    }
+    .review-card blockquote {
+      margin: 28px 0;
+      color: var(--ink);
+      font-size: 18px;
+      line-height: 1.55;
+    }
+    .review-card cite {
+      color: var(--muted);
+      font-style: normal;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .trust-signals {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      margin-top: 28px;
+      gap: 18px;
+    }
+    .signal {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 22px;
+    }
+    .signal strong {
+      display: block;
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 800;
+      line-height: 1.4;
+      margin-bottom: 8px;
+    }
+    .signal span {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .location-grid {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 18px;
+    }
+    .location-panel {
+      min-height: 420px;
+      padding: clamp(28px, 4vw, 44px);
+      border: 1px solid var(--line);
+      background: var(--panel);
+      border-radius: var(--radius);
+    }
+    .map-placeholder {
+      min-height: 420px;
+      display: grid;
+      align-content: end;
+      padding: 28px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background:
+        linear-gradient(135deg, rgba(177,247,34,.16), rgba(19,19,19,.08)),
+        linear-gradient(90deg, transparent 49%, rgba(177,247,34,.22) 50%, transparent 51%),
+        linear-gradient(0deg, transparent 49%, rgba(177,247,34,.22) 50%, transparent 51%),
+        var(--panel);
+      background-size: auto, 48px 48px, 48px 48px, auto;
+    }
+    .info-list {
+      display: grid;
+      gap: 10px;
+      margin-top: 34px;
+    }
+    .info-row {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 18px;
+      padding: 18px;
+      background: color-mix(in srgb, var(--ink) 5%, transparent);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+    }
+    .info-row b {
+      color: var(--lime);
+      font-size: 12px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .info-row span {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    .faq {
+      max-width: 820px;
+      margin-inline: auto;
+    }
+    details { border-bottom: 1px solid var(--line); }
+    summary {
+      cursor: pointer;
+      list-style: none;
+      padding: 24px 0;
+      font: 700 22px/1.28 var(--font-display);
+      text-transform: lowercase;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; float: right; color: var(--lime); }
+    details[open] summary::after { content: "-"; }
+    details p { padding: 0 0 24px; }
+
+    .cta {
+      background: var(--lime);
+      color: #131f00;
+      text-align: center;
+    }
+    .cta h2 { color: #131f00; margin-bottom: 28px; }
+    .cta p {
+      color: #233600;
+      max-width: 560px;
+      margin: 0 auto 34px;
+    }
+    .cta .secondary { border-color: #131f00; color: #131f00; }
+    .cta .secondary:hover { background: #131f00; color: var(--lime); }
+    .cta .secondary:focus-visible,
+    .button:focus-visible,
+    .menu-control:focus-visible,
+    .menu-scroll a:focus-visible {
+      outline: 3px solid color-mix(in srgb, var(--lime) 72%, white);
+      outline-offset: 3px;
+    }
+
+    footer {
+      display: flex;
+      gap: 40px;
+      align-items: end;
+      justify-content: space-between;
+      padding: 48px var(--pad);
+      border-top: 1px solid var(--line);
+      background: var(--black);
+    }
+    footer .brand-crop {
+      width: 230px;
+      height: 56px;
+      margin-bottom: 16px;
+    }
+    footer p, footer a { color: var(--soft); font-size: 12px; }
+    .footer-links { display: flex; gap: 24px; flex-wrap: wrap; }
+    .whatsapp {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 30;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: #25d366;
+      color: white;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 18px 40px rgba(0,0,0,.36);
+    }
+    .whatsapp svg { display: block; }
+    .whatsapp:hover { transform: translateY(-3px); }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    @media (max-width: 920px) {
+      .nav-logo { width: 136px; height: 34px; }
+      .hero { align-items: center; }
+      .hero-inner, .split-head, .process-grid { grid-template-columns: 1fr; }
+      .studio-card { max-width: 420px; }
+      .services, .pricing, .proof-strip, .reviews, .location-grid, .content-feed { grid-template-columns: repeat(2, 1fr); }
+      .content-feature { min-height: auto; aspect-ratio: 1 / 1; }
+      .content-grid { grid-template-columns: 1fr; }
+      .comparison { grid-template-columns: 1fr; }
+      footer { align-items: flex-start; flex-direction: column; }
+    }
+
+    @media (min-width: 921px) {
+      .menu-scroll {
+        display: grid;
+        grid-template-columns: repeat(7, minmax(0, 1fr));
+        gap: 12px;
+        overflow: visible;
+      }
+      .menu-scroll a {
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 620px) {
+      :root { --pad: 18px; }
+      .nav { min-height: 64px; padding-block: 10px; }
+      .top-actions { gap: 7px; }
+      .top-actions .button,
+      .top-actions .menu-control { min-height: 34px; padding-inline: 11px; font-size: 10px; }
+      .menu-panel { top: 64px; padding: 9px var(--pad); }
+      .menu-scroll a,
+      .menu-control,
+      .menu-scroll .button { min-height: 36px; padding-inline: 13px; font-size: 10px; }
+      .hero { min-height: 92svh; padding-top: 96px; padding-bottom: 24px; }
+      h1 { font-size: clamp(46px, 15vw, 64px); line-height: .96; }
+      h2 { line-height: 1.08; }
+      .hero::after { bottom: 38vh; }
+      .hero-actions .button { width: 100%; }
+      .studio-card { display: none; }
+      .services, .pricing, .proof-strip, .steps, .trust-signals, .reviews, .location-grid, .content-feed, .content-grid { grid-template-columns: 1fr; }
+      .section { padding-block: 72px; }
+      .service { min-height: 260px; }
+      .compare-pane { min-height: 300px; }
+      .ba-slider, .location-panel, .map-placeholder { min-height: 340px; }
+      .info-row { grid-template-columns: 1fr; gap: 6px; }
+      .proof { border-right: 0; border-bottom: 1px solid var(--line); }
+      .footer-links { gap: 16px; }
+    }
+  </style>
+</head>
+<body data-theme="dark" data-lang="id">
+  <header class="nav">
+    <a href="#top" aria-label="TrustDay home">
+      <span class="brand-crop nav-logo">
+        <img src="trustday-wordmark.png?v=2" alt="TrustDay Shoescare">
+      </span>
+    </a>
+    <div class="top-actions">
+      <a class="button primary" href="https://wa.me/6281234567890?text=Halo%20TrustDay%2C%20saya%20mau%20konsultasi%20perawatan%20sepatu.">booking</a>
+      <button class="menu-control" id="langToggle" type="button">EN</button>
+      <button class="menu-control" id="themeToggle" type="button">LIGHT</button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <span class="live"><i class="pulse"></i> <span>premium shoescare studio</span></span>
+          <h1>sepatu bersih, gaya tetap hidup.</h1>
+          <p>TrustDay merawat sneaker, leather shoes, dan daily pair dengan treatment detail: deep clean, unyellowing, repaint, sampai proteksi hydrophobic.</p>
+          <div class="hero-actions">
+            <a class="button primary" href="https://wa.me/6281234567890?text=Halo%20TrustDay%2C%20saya%20mau%20konsultasi%20perawatan%20sepatu.%20Ini%20foto%20kondisi%20sepatu%20saya%3A">konsultasi whatsapp</a>
+            <a class="button secondary" href="#hasil">lihat hasil</a>
+          </div>
+        </div>
+        <aside class="studio-card reveal" aria-label="TrustDay service stats">
+          <span class="brand-crop">
+            <img src="trustday-wordmark.png?v=2" alt="TrustDay Shoescare">
+          </span>
+          <dl>
+            <div><dt>turnaround</dt><dd>3-7d</dd></div>
+            <div><dt>material care</dt><dd>12+</dd></div>
+            <div><dt>quality check</dt><dd>2x</dd></div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <nav class="menu-panel" aria-label="Menu section TrustDay">
+      <div class="menu-scroll">
+        <a href="#hasil">hasil</a>
+        <a href="#layanan">layanan</a>
+        <a href="#konten">konten</a>
+        <a href="#review">review</a>
+        <a href="#harga">harga</a>
+        <a href="#lokasi">lokasi</a>
+        <a href="#faq">faq</a>
+      </div>
+    </nav>
+
+    <section class="section" id="hasil">
+      <div class="container">
+        <div class="split-head">
+          <h2 class="reveal">hasil yang kelihatan, bukan sekadar wangi.</h2>
+          <p class="reveal">Setiap pair dicek berdasarkan material, warna, dan kondisi. Treatment disesuaikan supaya hasilnya bersih tanpa mengorbankan tekstur asli sepatu.</p>
+        </div>
+        <div class="comparison reveal">
+          <div class="compare-pane">
+            <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=1100&q=80" alt="Sneaker sebelum perawatan">
+            <span class="tag">before</span>
+          </div>
+          <div class="compare-pane">
+            <img src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=1100&q=80" alt="Sneaker setelah perawatan TrustDay">
+            <span class="tag hot">after trustday</span>
+          </div>
+        </div>
+        <div class="ba-slider reveal" aria-label="Contoh before after slider">
+          <img class="before-img" src="https://images.unsplash.com/photo-1543508282-6319a3e2621f?auto=format&fit=crop&w=1300&q=80" alt="Contoh sepatu sebelum treatment">
+          <div class="after-wrap">
+            <img src="https://images.unsplash.com/photo-1608231387042-66d1773070a5?auto=format&fit=crop&w=1300&q=80" alt="Contoh sepatu setelah treatment">
+          </div>
+          <span class="handle" aria-hidden="true"></span>
+          <span class="tag">geser before</span>
+          <span class="tag hot" style="left:auto;right:18px;">after</span>
+          <input type="range" min="0" max="100" value="50" aria-label="Geser perbandingan before after">
+        </div>
+        <div class="trust-signals reveal" aria-label="TrustDay service guarantees">
+          <div class="signal">
+            <strong>material-first treatment</strong>
+            <span>Setiap pair dicek dulu sebelum masuk proses cleaning atau restoration.</span>
+          </div>
+          <div class="signal">
+            <strong>before-after documentation</strong>
+            <span>Kamu bisa dapat update visual supaya progres treatment lebih transparan.</span>
+          </div>
+          <div class="signal">
+            <strong>clear recommendation</strong>
+            <span>Kalau treatment tidak worth it untuk kondisi sepatu, kami bilang dari awal.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="layanan">
+      <div class="container">
+        <div class="split-head">
+          <div>
+            <p class="label reveal">specialized treatment</p>
+            <h2 class="reveal">layanan yang dibuat untuk material berbeda.</h2>
+          </div>
+          <p class="reveal">Bukan semua sepatu perlu treatment yang sama. Kami pisahkan proses untuk canvas, suede, nubuck, leather, mesh, midsole, dan outsole.</p>
+        </div>
+        <div class="services">
+          <article class="service reveal">
+            <span>01.</span>
+            <div>
+              <h3>deep clean</h3>
+              <p>Cleaning luar, dalam, midsole, outsole, lace wash, dan deodorizing.</p>
+            </div>
+          </article>
+          <article class="service reveal">
+            <span>02.</span>
+            <div>
+              <h3>unyellowing</h3>
+              <p>Perawatan oksidasi pada midsole dan part transparan yang mulai menguning.</p>
+            </div>
+          </article>
+          <article class="service reveal">
+            <span>03.</span>
+            <div>
+              <h3>repaint</h3>
+              <p>Color matching, retouch leather, dan finishing ulang untuk area yang pudar.</p>
+            </div>
+          </article>
+          <article class="service reveal">
+            <span>04.</span>
+            <div>
+              <h3>protection</h3>
+              <p>Coating hydrophobic untuk bantu menahan noda ringan dan percikan air.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section process compact">
+      <div class="container process-grid">
+        <div>
+          <p class="label reveal">trustday workflow</p>
+          <h2 class="reveal">rapi dari drop sampai pickup.</h2>
+        </div>
+        <div class="steps">
+          <article class="step reveal"><b>01.</b><strong>inspect</strong><p>Identifikasi material, noda, risiko luntur, dan ekspektasi hasil.</p></article>
+          <article class="step reveal"><b>02.</b><strong>treat</strong><p>Proses cleaning/restoration sesuai kondisi pair, bukan proses massal.</p></article>
+          <article class="step reveal"><b>03.</b><strong>finish</strong><p>Drying, brushing, lace set, deodorizing, dan optional protection.</p></article>
+          <article class="step reveal"><b>04.</b><strong>release</strong><p>Quality check, dokumentasi hasil, lalu siap diambil atau dikirim.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="konten">
+      <div class="container">
+        <div class="split-head">
+          <div>
+            <p class="label reveal">brand content</p>
+            <h2 class="reveal">masukin konten ini? yes, wajib.</h2>
+          </div>
+          <p class="reveal">Konten ini sudah punya tone TrustDay: fun, bold, lime, dan relatable. Di landing page, ini bagus untuk nunjukin personality brand sekaligus bikin halaman terasa lebih asli.</p>
+        </div>
+        <div class="content-feed">
+          <article class="content-feature reveal">
+            <img src="content-1.png" alt="TrustDay content your shoes deserve better">
+            <div class="content-caption"><span>hero campaign</span><small>01</small></div>
+          </article>
+          <div class="content-grid">
+            <article class="content-card reveal">
+              <img src="content-2.png" alt="TrustDay content mau tampan mulai dari bawahan">
+              <div class="content-caption"><span>fun hook</span><small>02</small></div>
+            </article>
+            <article class="content-card reveal">
+              <img src="content-3.png" alt="TrustDay content jangan sedih sepatumu masih bisa bersih">
+              <div class="content-caption"><span>problem</span><small>03</small></div>
+            </article>
+            <article class="content-card reveal">
+              <img src="content-4.png" alt="TrustDay content sepatu impian butuh perhatian">
+              <div class="content-caption"><span>care</span><small>04</small></div>
+            </article>
+            <article class="content-card reveal">
+              <img src="content-5.png" alt="TrustDay content hidup ujian sepatu penampilan">
+              <div class="content-caption"><span>lifestyle</span><small>05</small></div>
+            </article>
+            <article class="content-card reveal">
+              <img src="content-6.png" alt="TrustDay content messy day trustday">
+              <div class="content-caption"><span>memeable</span><small>06</small></div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="proof-strip" aria-label="TrustDay social proof">
+      <div class="proof" style="--img:url('https://images.unsplash.com/photo-1491553895911-0055eca6402d?auto=format&fit=crop&w=800&q=80')"><strong>daily pairs</strong><small>clean ready</small></div>
+      <div class="proof" style="--img:url('https://images.unsplash.com/photo-1511556532299-8f662fc26c06?auto=format&fit=crop&w=800&q=80')"><strong>premium sneakers</strong><small>detail care</small></div>
+      <div class="proof" style="--img:url('https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=800&q=80')"><strong>leather touchup</strong><small>color match</small></div>
+      <div class="proof" style="--img:url('https://images.unsplash.com/photo-1543508282-6319a3e2621f?auto=format&fit=crop&w=800&q=80')"><strong>longer wear</strong><small>protected</small></div>
+    </section>
+
+    <section class="section compact" id="review">
+      <div class="container">
+        <div class="split-head">
+          <div>
+            <p class="label reveal">contoh review</p>
+            <h2 class="reveal">trust signal dari pelanggan.</h2>
+          </div>
+          <p class="reveal">Ini masih dummy copy. Nanti bagian ini paling bagus diganti dengan screenshot review asli, nama pelanggan, atau foto hasil treatment real.</p>
+        </div>
+        <div class="reviews">
+          <article class="review-card reveal">
+            <div class="stars">★★★★★</div>
+            <blockquote>"Sepatu putih gue balik cerah lagi, midsole-nya jauh lebih clean dari ekspektasi."</blockquote>
+            <cite>Contoh: Raka, Air Force 1</cite>
+          </article>
+          <article class="review-card reveal">
+            <div class="stars">★★★★★</div>
+            <blockquote>"Dikasih update before-after, jadi tenang selama proses. Packaging pas ambil juga rapi."</blockquote>
+            <cite>Contoh: Nadia, New Balance 550</cite>
+          </article>
+          <article class="review-card reveal">
+            <div class="stars">★★★★★</div>
+            <blockquote>"Noda suede tidak dipaksa. Dijelasin dulu risikonya, hasilnya tetap aman dan natural."</blockquote>
+            <cite>Contoh: Dimas, Adidas Spezial</cite>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="harga">
+      <div class="container">
+        <div class="split-head">
+          <div>
+            <p class="label reveal">service menu</p>
+            <h2 class="reveal">pilih treatment sesuai kondisi.</h2>
+          </div>
+          <p class="reveal">Harga final bisa berubah setelah pengecekan material dan tingkat kerusakan. Kamu bisa kirim foto dulu lewat WhatsApp untuk estimasi cepat.</p>
+        </div>
+        <div class="pricing">
+          <article class="price-card reveal">
+            <p class="label">essential</p>
+            <h3>deep clean</h3>
+            <div class="price">45k<small>/pair</small></div>
+            <ul>
+              <li>Upper, midsole, outsole</li>
+              <li>Lace wash dan deodorize</li>
+              <li>Basic finishing</li>
+            </ul>
+            <a class="button secondary" href="https://wa.me/6281234567890?text=Halo%20TrustDay%2C%20saya%20mau%20booking%20paket%20Deep%20Clean.">booking</a>
+          </article>
+          <article class="price-card featured reveal">
+            <span class="badge">popular</span>
+            <p class="label">restore</p>
+            <h3>unyellowing</h3>
+            <div class="price">75k<small>/pair</small></div>
+            <ul>
+              <li>Oxidation treatment</li>
+              <li>Midsole brightening</li>
+              <li>Aftercare guidance</li>
+            </ul>
+            <a class="button primary" href="https://wa.me/6281234567890?text=Halo%20TrustDay%2C%20saya%20mau%20konsultasi%20paket%20Unyellowing.">booking</a>
+          </article>
+          <article class="price-card reveal">
+            <p class="label">overhaul</p>
+            <h3>repaint</h3>
+            <div class="price">120k<small>/pair</small></div>
+            <ul>
+              <li>Color matching</li>
+              <li>Leather retouch</li>
+              <li>Protective finishing</li>
+            </ul>
+            <a class="button secondary" href="https://wa.me/6281234567890?text=Halo%20TrustDay%2C%20saya%20mau%20konsultasi%20paket%20Repaint.">booking</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="lokasi">
+      <div class="container">
+        <div class="split-head">
+          <div>
+            <p class="label reveal">pickup & location</p>
+            <h2 class="reveal">drop, pickup, atau kirim dari luar kota.</h2>
+          </div>
+          <p class="reveal">Bagian ini contoh dulu. Nanti tinggal ganti alamat, area pickup, jam operasional, dan embed Google Maps asli.</p>
+        </div>
+        <div class="location-grid">
+          <div class="location-panel reveal">
+            <h3>trustday studio</h3>
+            <div class="info-list">
+              <div class="info-row"><b>alamat</b><span>Contoh: Jl. Sneaker Care No. 12, Jakarta Selatan</span></div>
+              <div class="info-row"><b>jam</b><span>Senin-Sabtu, 10.00-20.00 WIB</span></div>
+              <div class="info-row"><b>pickup</b><span>Contoh area: Jakarta Selatan, Depok, Bekasi tertentu</span></div>
+              <div class="info-row"><b>luar kota</b><span>Bisa kirim via ekspedisi. Konfirmasi dulu sebelum pengiriman.</span></div>
+            </div>
+          </div>
+          <div class="map-placeholder reveal">
+            <p class="label">map placeholder</p>
+            <h3>embed Google Maps asli nanti di sini.</h3>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section compact" id="faq">
+      <div class="container faq">
+        <h2 class="reveal" style="text-align:center;margin-bottom:34px;">faq.</h2>
+        <details class="reveal">
+          <summary>berapa lama prosesnya?</summary>
+          <p>Deep clean biasanya 3-5 hari kerja. Restoration, repaint, atau unyellowing dapat memakan 5-10 hari tergantung kondisi sepatu.</p>
+        </details>
+        <details class="reveal">
+          <summary>bisa untuk sepatu mahal?</summary>
+          <p>Bisa. Material akan dicek dulu, lalu treatment dipilih berdasarkan risiko warna, tekstur, dan konstruksi sepatu.</p>
+        </details>
+        <details class="reveal">
+          <summary>apakah bisa pickup?</summary>
+          <p>Bisa diatur lewat WhatsApp untuk area tertentu. Untuk luar kota, kamu bisa kirim pair menggunakan ekspedisi pilihanmu.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="section cta">
+      <div class="container">
+        <h2 class="reveal">rawat pair favoritmu hari ini.</h2>
+        <p class="reveal">Kirim foto kondisi sepatu, kami bantu rekomendasikan treatment paling masuk akal sebelum kamu booking.</p>
+        <a class="button secondary reveal" href="https://wa.me/6281234567890?text=Halo%20TrustDay%2C%20saya%20mau%20konsultasi.%20Saya%20akan%20kirim%20foto%20sepatu%20saya.">chat trustday</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div>
+      <span class="brand-crop">
+        <img src="trustday-wordmark.png?v=2" alt="TrustDay Shoescare">
+      </span>
+      <p>&copy; 2026 TrustDay Shoescare. Engineered for culture.</p>
+    </div>
+    <div class="footer-links">
+      <a href="#hasil">hasil</a>
+      <a href="#layanan">layanan</a>
+      <a href="#konten">konten</a>
+      <a href="#harga">harga</a>
+      <a href="#lokasi">lokasi</a>
+      <a href="#faq">faq</a>
+    </div>
+  </footer>
+
+  <a class="whatsapp" href="https://wa.me/6281234567890?text=Halo%20TrustDay%2C%20saya%20mau%20konsultasi%20perawatan%20sepatu." aria-label="Chat TrustDay on WhatsApp">
+    <svg width="30" height="30" viewBox="0 0 32 32" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <path fill="currentColor" d="M16.02 3C8.86 3 3.04 8.8 3.04 15.94c0 2.42.67 4.77 1.94 6.82L3 29l6.45-1.9a12.94 12.94 0 0 0 6.56 1.78h.01C23.16 28.88 29 23.08 29 15.94 29 8.8 23.16 3 16.02 3Zm0 23.66h-.01c-2.02 0-4-.55-5.72-1.6l-.41-.25-3.84 1.13 1.16-3.7-.27-.43a10.65 10.65 0 0 1-1.7-5.87c0-5.9 4.82-10.71 10.75-10.71 2.87 0 5.57 1.12 7.6 3.14a10.63 10.63 0 0 1 3.16 7.57c0 5.9-4.82 10.72-10.73 10.72Zm5.88-8.02c-.32-.16-1.9-.94-2.2-1.04-.3-.11-.52-.16-.74.16-.21.32-.84 1.04-1.03 1.25-.19.22-.38.24-.7.08-.32-.16-1.36-.5-2.6-1.6-.96-.85-1.6-1.9-1.79-2.22-.19-.32-.02-.5.14-.66.14-.14.32-.37.48-.56.16-.19.21-.32.32-.53.11-.22.05-.4-.03-.56-.08-.16-.74-1.78-1.01-2.44-.27-.64-.54-.55-.74-.56h-.63c-.22 0-.56.08-.86.4-.3.32-1.13 1.1-1.13 2.69 0 1.58 1.15 3.1 1.31 3.32.16.21 2.27 3.46 5.5 4.85.77.33 1.37.53 1.84.68.77.24 1.48.21 2.03.13.62-.09 1.9-.78 2.17-1.53.27-.75.27-1.4.19-1.53-.08-.13-.3-.21-.62-.37Z"/>
+    </svg>
+  </a>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach((item) => observer.observe(item));
+
+    document.querySelectorAll('.ba-slider').forEach((slider) => {
+      const range = slider.querySelector('input');
+      const after = slider.querySelector('.after-wrap');
+      const afterImage = after.querySelector('img');
+      const handle = slider.querySelector('.handle');
+      const update = () => {
+        after.style.width = `${range.value}%`;
+        handle.style.left = `${range.value}%`;
+        afterImage.style.width = `${slider.clientWidth}px`;
+      };
+      range.addEventListener('input', update);
+      window.addEventListener('resize', update);
+      update();
+    });
+
+    const copy = {
+      id: {
+        navNote: 'premium shoescare',
+        menu: ['hasil', 'layanan', 'konten', 'review', 'harga', 'lokasi', 'faq'],
+        booking: 'booking',
+        heroLabel: 'premium shoescare studio',
+        heroTitle: 'sepatu bersih, gaya tetap hidup.',
+        heroText: 'TrustDay merawat sneaker, leather shoes, dan daily pair dengan treatment detail: deep clean, unyellowing, repaint, sampai proteksi hydrophobic.',
+        consult: 'konsultasi whatsapp',
+        seeResults: 'lihat hasil',
+        resultsTitle: 'hasil yang kelihatan, bukan sekadar wangi.',
+        resultsText: 'Setiap pair dicek berdasarkan material, warna, dan kondisi. Treatment disesuaikan supaya hasilnya bersih tanpa mengorbankan tekstur asli sepatu.',
+        servicesLabel: 'specialized treatment',
+        servicesTitle: 'layanan yang dibuat untuk material berbeda.',
+        servicesText: 'Bukan semua sepatu perlu treatment yang sama. Kami pisahkan proses untuk canvas, suede, nubuck, leather, mesh, midsole, dan outsole.',
+        processLabel: 'trustday workflow',
+        processTitle: 'rapi dari drop sampai pickup.',
+        contentLabel: 'brand content',
+        contentTitle: 'masukin konten ini? yes, wajib.',
+        contentText: 'Konten ini sudah punya tone TrustDay: fun, bold, lime, dan relatable. Di landing page, ini bagus untuk nunjukin personality brand sekaligus bikin halaman terasa lebih asli.',
+        reviewLabel: 'contoh review',
+        reviewTitle: 'trust signal dari pelanggan.',
+        reviewText: 'Ini masih dummy copy. Nanti bagian ini paling bagus diganti dengan screenshot review asli, nama pelanggan, atau foto hasil treatment real.',
+        pricingLabel: 'service menu',
+        pricingTitle: 'pilih treatment sesuai kondisi.',
+        pricingText: 'Harga final bisa berubah setelah pengecekan material dan tingkat kerusakan. Kamu bisa kirim foto dulu lewat WhatsApp untuk estimasi cepat.',
+        locationLabel: 'pickup & location',
+        locationTitle: 'drop, pickup, atau kirim dari luar kota.',
+        locationText: 'Bagian ini contoh dulu. Nanti tinggal ganti alamat, area pickup, jam operasional, dan embed Google Maps asli.',
+        ctaTitle: 'rawat pair favoritmu hari ini.',
+        ctaText: 'Kirim foto kondisi sepatu, kami bantu rekomendasikan treatment paling masuk akal sebelum kamu booking.',
+        chat: 'chat trustday'
+      },
+      en: {
+        navNote: 'premium shoescare',
+        menu: ['results', 'services', 'content', 'reviews', 'pricing', 'location', 'faq'],
+        booking: 'book now',
+        heroLabel: 'premium shoescare studio',
+        heroTitle: 'clean shoes, fresh confidence.',
+        heroText: 'TrustDay cares for sneakers, leather shoes, and daily pairs with detailed treatments: deep clean, unyellowing, repaint, and hydrophobic protection.',
+        consult: 'whatsapp consult',
+        seeResults: 'see results',
+        resultsTitle: 'visible results, not just a fresh scent.',
+        resultsText: 'Every pair is inspected by material, color, and condition. Treatments are adjusted so the shoes get cleaner without sacrificing original texture.',
+        servicesLabel: 'specialized treatment',
+        servicesTitle: 'services made for different materials.',
+        servicesText: 'Not every shoe needs the same process. We separate treatments for canvas, suede, nubuck, leather, mesh, midsoles, and outsoles.',
+        processLabel: 'trustday workflow',
+        processTitle: 'organized from drop-off to pickup.',
+        contentLabel: 'brand content',
+        contentTitle: 'should this content be here? absolutely.',
+        contentText: 'This content already carries TrustDay tone: fun, bold, lime, and relatable. On the landing page, it helps show brand personality and makes the page feel real.',
+        reviewLabel: 'sample reviews',
+        reviewTitle: 'trust signals from customers.',
+        reviewText: 'This is placeholder copy. Later, this section should use real review screenshots, customer names, or actual treatment photos.',
+        pricingLabel: 'service menu',
+        pricingTitle: 'choose a treatment based on condition.',
+        pricingText: 'Final pricing may change after material and damage inspection. Send photos via WhatsApp for a quick estimate.',
+        locationLabel: 'pickup & location',
+        locationTitle: 'drop off, pickup, or ship from out of town.',
+        locationText: 'This is placeholder information. Later, replace it with the real address, pickup area, opening hours, and Google Maps embed.',
+        ctaTitle: 'care for your favorite pair today.',
+        ctaText: 'Send shoe condition photos and we will recommend the most sensible treatment before you book.',
+        chat: 'chat trustday'
+      }
+    };
+
+    const setText = (selector, value) => {
+      const node = document.querySelector(selector);
+      if (node) node.textContent = value;
+    };
+
+    const menuSelectors = [
+      '.menu-scroll > a[href="#hasil"]',
+      '.menu-scroll > a[href="#layanan"]',
+      '.menu-scroll > a[href="#konten"]',
+      '.menu-scroll > a[href="#review"]',
+      '.menu-scroll > a[href="#harga"]',
+      '.menu-scroll > a[href="#lokasi"]',
+      '.menu-scroll > a[href="#faq"]'
+    ];
+
+    const applyLanguage = (lang) => {
+      const t = copy[lang];
+      document.body.dataset.lang = lang;
+      document.documentElement.lang = lang === 'id' ? 'id' : 'en';
+      menuSelectors.forEach((selector, index) => setText(selector, t.menu[index]));
+      document.querySelectorAll('.top-actions .button, .pricing .button').forEach((node) => {
+        node.textContent = t.booking;
+      });
+      setText('.hero-copy .live span', t.heroLabel);
+      setText('.hero-copy h1', t.heroTitle);
+      setText('.hero-copy > p', t.heroText);
+      setText('.hero-actions .primary', t.consult);
+      setText('.hero-actions .secondary', t.seeResults);
+      setText('#hasil .split-head h2', t.resultsTitle);
+      setText('#hasil .split-head p', t.resultsText);
+      setText('#layanan .label', t.servicesLabel);
+      setText('#layanan .split-head h2', t.servicesTitle);
+      setText('#layanan .split-head > p', t.servicesText);
+      setText('.process .label', t.processLabel);
+      setText('.process h2', t.processTitle);
+      setText('#konten .label', t.contentLabel);
+      setText('#konten h2', t.contentTitle);
+      setText('#konten .split-head > p', t.contentText);
+      setText('#review .label', t.reviewLabel);
+      setText('#review h2', t.reviewTitle);
+      setText('#review .split-head > p', t.reviewText);
+      setText('#harga .label', t.pricingLabel);
+      setText('#harga h2', t.pricingTitle);
+      setText('#harga .split-head > p', t.pricingText);
+      setText('#lokasi .label', t.locationLabel);
+      setText('#lokasi h2', t.locationTitle);
+      setText('#lokasi .split-head > p', t.locationText);
+      setText('.cta h2', t.ctaTitle);
+      setText('.cta p', t.ctaText);
+      setText('.cta .button', t.chat);
+      document.getElementById('langToggle').textContent = lang === 'id' ? 'EN' : 'ID';
+    };
+
+    const applyTheme = (theme) => {
+      document.body.dataset.theme = theme;
+      document.getElementById('themeToggle').textContent = theme === 'dark' ? 'LIGHT' : 'DARK';
+    };
+
+    document.getElementById('langToggle').addEventListener('click', () => {
+      applyLanguage(document.body.dataset.lang === 'id' ? 'en' : 'id');
+    });
+
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      applyTheme(document.body.dataset.theme === 'dark' ? 'light' : 'dark');
+    });
+
+    applyLanguage('id');
+    applyTheme('dark');
+  </script>
+</body>
+</html>
